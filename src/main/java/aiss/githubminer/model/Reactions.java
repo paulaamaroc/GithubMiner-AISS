@@ -1,8 +1,6 @@
 
 package aiss.githubminer.model;
 
-import javax.annotation.Generated;
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -15,9 +13,9 @@ public class Reactions {
     private String url;
     @JsonProperty("total_count")
     private Integer totalCount;
-    @JsonProperty("+1")
+    @JsonProperty("plus1")
     private Integer plus1;
-    @JsonProperty("-1")
+    @JsonProperty("minus1")
     private Integer minus1;
     @JsonProperty("laugh")
     private Integer laugh;
@@ -52,22 +50,22 @@ public class Reactions {
         this.totalCount = totalCount;
     }
 
-    @JsonProperty("+1")
+    @JsonProperty("plus1")
     public Integer getPlus1() {
         return plus1;
     }
 
-    @JsonProperty("+1")
+    @JsonProperty("plus1")
     public void setPlus1(Integer plus1) {
         this.plus1 = plus1;
     }
 
-    @JsonProperty("-1")
+    @JsonProperty("minus1")
     public Integer getMinus1() {
         return minus1;
     }
 
-    @JsonProperty("-1")
+    @JsonProperty("minus1")
     public void setMinus1(Integer minus1) {
         this.minus1 = minus1;
     }

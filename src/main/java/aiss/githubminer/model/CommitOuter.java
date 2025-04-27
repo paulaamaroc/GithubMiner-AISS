@@ -2,16 +2,13 @@
 package aiss.githubminer.model;
 
 import java.util.List;
-import javax.annotation.Generated;
-import javax.validation.Valid;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import jakarta.validation.Valid;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class CommitList {
+public class CommitOuter {
 
     @JsonProperty("sha")
     private String sha;
@@ -129,7 +126,7 @@ public class CommitList {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(CommitList.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
+        sb.append(CommitOuter.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
         sb.append("sha");
         sb.append('=');
         sb.append(((this.sha == null)?"<null>":this.sha));
