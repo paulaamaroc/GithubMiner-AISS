@@ -2,8 +2,10 @@ package aiss.githubminer.controller;
 
 import aiss.githubminer.model.*;
 import aiss.githubminer.service.GithubMinerService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +19,7 @@ public class GitHubMinerController {
     @Autowired
     GithubMinerService githubminerservice;
 
-    // GET http://localhost:8080/github/{owner}/{repo}
+    // GET http://localhost:8082/github/{owner}/{repo}
     @GetMapping("/{owner}/{repoName}")
     public Repos getGitHubRepo(
             @PathVariable String owner,
@@ -25,23 +27,14 @@ public class GitHubMinerController {
             @RequestParam(defaultValue = "2") int sinceCommits,
             @RequestParam(defaultValue = "20") int sinceIssues,
             @RequestParam(defaultValue = "2") int maxPages) {
-        Repos repos = githubminerservice.getGitHubRepo(owner, repoName);
+        Repos repos = githubminerservice.getGitHubRepo(owner, repoName, maxPages);
         return repos;
     }
 
-    // POST http://localhost:8080/github/{owner}/{repo}[?sinceCommits=5&sinceIssues=30&maxPages=2]
+    // POST http://localhost:8082/github/{owner}/{repo}[?sinceCommits=5&sinceIssues=30&maxPages=2]
     // @PostMapping("/{owner}/{repo}")
-    // public ResponseEntity<String> fetchAndSendData(
-    //        @PathVariable String owner,
-    //        @PathVariable String repo,
-    //        @RequestParam(defaultValue = "5") int sinceCommits,
-    //        @RequestParam(defaultValue = "30") int sinceIssues,
-    //        @RequestParam(defaultValue = "2") int maxPages
-    // ) {
-    //    return;
-    // }
 
-    // GET http://localhost:8080/github/{owner}/{repo}/commits
+    // GET http://localhost:8082/github/{owner}/{repo}/commits
     @GetMapping("/{owner}/{repoName}/commits")
     public List<CommitOuter> getGitHubCommits(
             @PathVariable String owner,
@@ -49,23 +42,11 @@ public class GitHubMinerController {
             @RequestParam(defaultValue = "2") int sinceCommits,
             @RequestParam(defaultValue = "20") int sinceIssues,
             @RequestParam(defaultValue = "2") int maxPages) {
-        List<CommitOuter> commits = githubminerservice.getGitHubCommits(owner, repoName);
+        List<CommitOuter> commits = githubminerservice.getGitHubCommits(owner, repoName, sinceCommits, maxPages);
         return commits;
     }
 
-    // GET http://localhost:8080/github/{owner}/{repo}/commits
-    @GetMapping("/{owner}/{repoName}/user")
-    public User getGitHubUserData(
-            @PathVariable String owner,
-            @PathVariable String repoName,
-            @RequestParam(defaultValue = "2") int sinceCommits,
-            @RequestParam(defaultValue = "20") int sinceIssues,
-            @RequestParam(defaultValue = "2") int maxPages) {
-        User userdata = githubminerservice.getGitHubUserData(owner);
-        return userdata;
-    }
-
-    // GET http://localhost:8080/github/{owner}/{repo}/issues
+    // GET http://localhost:8082/github/{owner}/{repo}/issues
     @GetMapping("/{owner}/{repoName}/issues")
     public List<IssueOuter> getGitHubIssues(
             @PathVariable String owner,
@@ -73,7 +54,7 @@ public class GitHubMinerController {
             @RequestParam(defaultValue = "2") int sinceCommits,
             @RequestParam(defaultValue = "20") int sinceIssues,
             @RequestParam(defaultValue = "2") int maxPages) {
-        List<IssueOuter> issues = githubminerservice.getGitHubIssues(owner, repoName);
+        List<IssueOuter> issues = githubminerservice.getGitHubIssues(owner, repoName, sinceIssues, maxPages);
         return issues;
     }
 
