@@ -10,8 +10,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
 
-@Entity
-@Table(name = "GMUser")     // Watch out: User is a reserved keyword in H2
+// @Entity
+// @Table(name = "GMUser")     // Watch out: User is a reserved keyword in H2
 public class UserTransformed {
 
     @Id
@@ -67,12 +67,24 @@ public class UserTransformed {
         this.webUrl = webUrl;
     }
 
-    public UserTransformed(String id, String username, String name, String avatarUrl, String webUrl ) {
-        this.id = id;
-        this.username = username;
-        this.name = name;
-        this.avatarUrl = avatarUrl;
-        this.webUrl = webUrl;
+//    public UserTransformed(String id, String username, String name, String avatarUrl, String webUrl ) {
+//        this.id = id;
+//        this.username = username;
+//        this.name = name;
+//        this.avatarUrl = avatarUrl;
+//        this.webUrl = webUrl;
+//    }
+    public UserTransformed(User user) {
+        this.id = user.getId().toString();
+        this.username = user.getLogin();
+        this.name = parseName(user.getId().toString());
+        this.avatarUrl = user.getAvatarUrl();
+        this.webUrl = user.getHtmlUrl();
+
+    }
+
+    private String parseName(String id) {
+        return null; // THIS MUST BE CORRECTED
     }
 
     @Override
