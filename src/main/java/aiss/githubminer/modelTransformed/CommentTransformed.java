@@ -88,10 +88,10 @@ public class CommentTransformed {
         sb.append('=');
         sb.append(((this.body == null) ? "<null>" : this.body));
         sb.append(',');
-        sb.append("author");
-        sb.append('=');
-        sb.append(((this.author == null) ? "<null>" : this.author));
-        sb.append(',');
+        // sb.append("author");
+        // sb.append('=');
+        // sb.append(((this.author == null) ? "<null>" : this.author));
+        // sb.append(',');
         sb.append("createdAt");
         sb.append('=');
         sb.append(((this.createdAt == null) ? "<null>" : this.createdAt));
