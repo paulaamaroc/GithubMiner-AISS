@@ -1,13 +1,14 @@
 package aiss.githubminer.modelTransformed;
 
+import aiss.githubminer.model.Comment;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
 
 
-@Entity
-@Table(name = "CommentTransformed")
+// @Entity
+// @Table(name = "CommentTransformed")
 public class CommentTransformed {
 
     @Id
@@ -18,10 +19,10 @@ public class CommentTransformed {
     @Column(columnDefinition="TEXT")
     private String body;
 
-    @JsonProperty("author")
-    @JoinColumn(name = "author_id", referencedColumnName = "id")
-    @OneToOne(cascade=CascadeType.ALL)
-    private UserTransformed author;
+    // @JsonProperty("author")
+    // @JoinColumn(name = "author_id", referencedColumnName = "id")
+    // @OneToOne(cascade=CascadeType.ALL)
+    // private UserTransformed author;
 
     @JsonProperty("created_at")
     @NotEmpty(message = "The field created_at cannot be empty.")
@@ -45,13 +46,9 @@ public class CommentTransformed {
         this.body = body;
     }
 
-    public UserTransformed getAuthor() {
-        return author;
-    }
+    // public UserTransformed getAuthor() {return author;}
 
-    public void setAuthor(UserTransformed author) {
-        this.author = author;
-    }
+    // public void setAuthor(UserTransformed author) {this.author = author;}
 
     public String getCreatedAt() {
         return createdAt;
@@ -68,6 +65,16 @@ public class CommentTransformed {
     public void setUpdatedAt(String updatedAt) {
         this.updatedAt = updatedAt;
     }
+
+    public CommentTransformed( Comment rawComment) {
+        this.id = rawComment.getId().toString();
+        this.body = rawComment.getBody();
+        this.createdAt = rawComment.getCreatedAt();
+        this.updatedAt = rawComment.getUpdatedAt();
+
+    }
+
+
 
     @Override
     public String toString() {

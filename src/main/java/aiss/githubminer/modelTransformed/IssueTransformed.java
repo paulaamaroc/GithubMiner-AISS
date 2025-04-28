@@ -1,13 +1,16 @@
 package aiss.githubminer.modelTransformed;
 
+import aiss.githubminer.model.Issue;
+import aiss.githubminer.model.IssueOuter;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
-@Entity
-@Table(name = "IssueTransformed")
+// @Entity
+// @Table(name = "IssueTransformed")
 public class IssueTransformed {
 
     @Id
@@ -42,10 +45,13 @@ public class IssueTransformed {
     @JoinColumn(name = "assignee_id",referencedColumnName = "id")
     @OneToOne(cascade=CascadeType.ALL)
     private UserTransformed assignee;
-    @JsonProperty("upvotes")
+    /*@JsonProperty("upvotes")
     private Integer upvotes;
     @JsonProperty("downvotes")
-    private Integer downvotes;
+    private Integer downvotes;*/
+
+    @JsonProperty("votes")
+    private Integer votes;
 
     @JsonProperty("web_url")
     private String webUrl;
@@ -143,7 +149,7 @@ public class IssueTransformed {
         this.assignee = assignee;
     }
 
-    public Integer getUpvotes() {
+    /*public Integer getUpvotes() {
         return upvotes;
     }
 
@@ -157,6 +163,12 @@ public class IssueTransformed {
 
     public void setDownvotes(Integer downvotes) {
         this.downvotes = downvotes;
+    }*/
+    public Integer getVotes() {
+        return votes;
+    }
+    public void setVotes(Integer votes) {
+        this.votes = votes;
     }
 
     public String getWebUrl() {
@@ -173,6 +185,25 @@ public class IssueTransformed {
 
     public void setComments(List<CommentTransformed> comments) {
         this.comments = comments;
+    }
+
+    public IssueTransformed(Issue rawIssue) {
+        this.id = rawIssue.getId().toString();
+        this.title = rawIssue.getTitle();
+        this.description = rawIssue.getBody()
+        ;
+        this.state = rawIssue.getState();
+        this.createdAt = rawIssue.getCreatedAt();
+        this.updatedAt = rawIssue.getUpdatedAt();
+        this.closedAt = rawIssue.getClosedAt().toString();
+        List<Object> l = rawIssue.getLabels();
+        for (Object o : l) {
+            this.labels.add(o.toString());
+        }
+
+        Integer votesUp = rawIssue.getReactions().getPlus1();
+        Integer votesDown = rawIssue.getReactions().getMinus1();
+        this.votes = votesUp+votesDown;
     }
 
     @Override
@@ -223,14 +254,14 @@ public class IssueTransformed {
         sb.append('=');
         sb.append(((this.assignee == null) ? "<null>" : this.assignee));
         sb.append(',');
-        sb.append("upvotes");
+        /*sb.append("upvotes");
         sb.append('=');
         sb.append(((this.upvotes == null) ? "<null>" : this.upvotes));
         sb.append(',');
         sb.append("downvotes");
         sb.append('=');
         sb.append(((this.downvotes == null) ? "<null>" : this.downvotes));
-        sb.append(',');
+        sb.append(',');*/
         sb.append("comments");
         sb.append('=');
         sb.append(((this.comments == null) ? "<null>" : this.comments));

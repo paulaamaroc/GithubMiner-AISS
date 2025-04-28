@@ -1,5 +1,8 @@
 package aiss.githubminer.modelTransformed;
 
+import aiss.githubminer.model.Author;
+import aiss.githubminer.model.Author__1;
+import aiss.githubminer.model.User;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
@@ -61,6 +64,14 @@ public class UserTransformed {
     }
 
     public void setWebUrl(String webUrl) {
+        this.webUrl = webUrl;
+    }
+
+    public UserTransformed(String id, String username, String name, String avatarUrl, String webUrl ) {
+        this.id = id;
+        this.username = username;
+        this.name = name;
+        this.avatarUrl = avatarUrl;
         this.webUrl = webUrl;
     }
 
