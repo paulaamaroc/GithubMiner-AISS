@@ -1,47 +1,64 @@
 package aiss.githubminer.modelTransformed;
 
+import aiss.githubminer.model.CommitOuter;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotEmpty;
 
-@Entity
-@Table(name = "CommitTransformed")
 public class CommitTransformed {
 
-    @Id
     @JsonProperty("id")
     private String id;
+
     @JsonProperty("title")
     private String title;
 
     @JsonProperty("message")
-    @Column(columnDefinition="TEXT")
     private String message;
+
     @JsonProperty("author_name")
-    @NotEmpty(message = "Author name cannot be empty.")
     private String authorName;
+
     @JsonProperty("author_email")
     private String authorEmail;
+
     @JsonProperty("authored_date")
-    @NotEmpty(message = "Author date cannot be empty.")
     private String authoredDate;
+
     @JsonProperty("committer_name")
-    @NotEmpty(message = "Committer name cannot be empty.")
     private String committerName;
+
     @JsonProperty("committer_email")
     private String committerEmail;
 
     @JsonProperty("committed_date")
-    @NotEmpty(message = "Committer date cannot be empty.")
     private String committedDate;
 
     @JsonProperty("web_url")
-    @NotEmpty(message = "URL cannot be empty." +
-            "")
     private String webUrl;
+
+    public CommitTransformed( CommitOuter commit ){
+        this.id = commit.getSha();
+        String[] text = parseMessage(commit.getCommit().getMessage());
+        this.title = text[0];
+        this.message = text[1];
+        this.authorName = commit.getCommit().getAuthor().getName();
+        this.authorEmail = commit.getCommit().getAuthor().getEmail();
+        this.authoredDate = commit.getCommit().getAuthor().getDate();
+        this.committerName = commit.getCommit().getCommitter().getName();
+        this.committerEmail = commit.getCommit().getCommitter().getEmail();
+        this.committedDate = commit.getCommit().getCommitter().getDate();
+        this.webUrl = commit.getCommit().getUrl();
+    }
+
+
+    private String[] parseMessage(String message) {
+        String[] parts = message.split("\n\n", 2);
+        String title = parts[0];
+        String body = parts.length > 1 ? parts[1] : "";
+
+        return new String[] { title.trim(), body.trim() };
+    }
+
+
 
     public String getId() {
         return id;
