@@ -1,9 +1,11 @@
 package aiss.githubminer.modelTransformed;
 
-import aiss.githubminer.model.Repos;
+import aiss.githubminer.model.*;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 
 public class ProjectTransformed {
@@ -18,11 +20,32 @@ public class ProjectTransformed {
     @JsonProperty("web_url")
     public String webUrl;
 
+    @JsonProperty("commits")
+    private List<CommitTransformed> commits;
 
-    public ProjectTransformed(Repos project) {
-        this.id = project.getId().toString();
-        this.name = project.getName();
-        this.webUrl = project.getUrl();
+    @JsonProperty("issues")
+    private List<IssueTransformed> issues;
+
+    public ProjectTransformed() {}
+    public ProjectTransformed(
+            Repos rawProject,
+            List<CommitOuter> rawCommits,
+            List<Issue> rawIssues,
+            Map<String, List<Comment>> rawComments
+    ) {
+        this.id = rawProject.getId().toString();
+        this.name = rawProject.getName();
+        this.webUrl = rawProject.getUrl();
+        this.commits = this.parseCommits(rawCommits);
+        this.issues = this.parseIssues(rawIssues, rawComments)
+    }
+
+    private List<CommitTransformed> parseCommits(List<CommitOuter> commits ){
+        return commits.stream().map(CommitTransformed::new).collect(Collectors.toList());
+    }
+
+    private List<IssueTransformed> parseIssues(List<Issue> issues, Map<String, List<Comment>> comments ){
+        return issues.stream().map(p -> new IssueTransformed((p, comments.get((p.getId().toString())))))
     }
 
     public String getId() {

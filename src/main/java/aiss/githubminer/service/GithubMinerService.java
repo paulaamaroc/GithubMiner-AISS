@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class GithubMinerService {
@@ -53,13 +54,15 @@ public class GithubMinerService {
         return Arrays.stream(githubcommits).toList();
     }
 
-    public List<IssueOuter> getGitHubIssues(String owner, String repoName, int sinceIssues, int maxPages) {
+    public List<Issue> getGitHubIssues(String owner, String repoName, int sinceIssues, int maxPages) {
         String uri = githubApiUri + owner + "/" + repoName + "/issues?since=" + LocalDate.now().minusDays(sinceIssues)+"&per_page=" + maxPages;
         // IssueOuter[] githubissues = restTemplate.getForObject(uri, IssueOuter[].class);
 
         HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-        IssueOuter[] githubissues = restTemplate.exchange(uri, HttpMethod.GET, entity, IssueOuter[].class).getBody();
+        Issue[] githubissues = restTemplate.exchange(uri, HttpMethod.GET, entity, Issue[].class).getBody();
 
         return Arrays.stream(githubissues).toList();
     }
+
+    public List<Comment> getGitHubComments() {}
 }

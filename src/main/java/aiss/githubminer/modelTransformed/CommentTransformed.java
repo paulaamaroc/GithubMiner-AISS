@@ -7,26 +7,18 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
 
 
-// @Entity
-// @Table(name = "CommentTransformed")
 public class CommentTransformed {
 
     @Id
     @JsonProperty("id")
     private String id;
+
     @JsonProperty("body")
-    @NotEmpty(message = "The message cannot be empty.")
-    @Column(columnDefinition="TEXT")
     private String body;
 
-    // @JsonProperty("author")
-    // @JoinColumn(name = "author_id", referencedColumnName = "id")
-    // @OneToOne(cascade=CascadeType.ALL)
-    // private UserTransformed author;
-
     @JsonProperty("created_at")
-    @NotEmpty(message = "The field created_at cannot be empty.")
     private String createdAt;
+
     @JsonProperty("updated_at")
     private String updatedAt;
 
@@ -45,10 +37,6 @@ public class CommentTransformed {
     public void setBody(String body) {
         this.body = body;
     }
-
-    // public UserTransformed getAuthor() {return author;}
-
-    // public void setAuthor(UserTransformed author) {this.author = author;}
 
     public String getCreatedAt() {
         return createdAt;

@@ -1,54 +1,47 @@
 package aiss.githubminer.modelTransformed;
 
+import aiss.githubminer.model.Comment;
 import aiss.githubminer.model.Issue;
-import aiss.githubminer.model.IssueOuter;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
-// @Entity
-// @Table(name = "IssueTransformed")
+
 public class IssueTransformed {
 
-    @Id
     @JsonProperty("id")
     private String id;
 
     @JsonProperty("ref_id")
     private String refId;
+
     @JsonProperty("title")
     private String title;
+
     @JsonProperty("description")
-    @Column(columnDefinition="TEXT")
     private String description;
+
     @JsonProperty("state")
     private String state;
 
     @JsonProperty("created_at")
     private String createdAt;
+
     @JsonProperty("updated_at")
     private String updatedAt;
+
     @JsonProperty("closed_at")
     private String closedAt;
+
     @JsonProperty("labels")
-    @ElementCollection
     private List<String> labels;
+
     @JsonProperty("author")
-    //@NotEmpty(message = "The author of the issue cannot be empty")
-    @JoinColumn(name = "author_id",referencedColumnName = "id")
-    @OneToOne(cascade=CascadeType.ALL)
     private UserTransformed author;
+
     @JsonProperty("assignee")
-    @JoinColumn(name = "assignee_id",referencedColumnName = "id")
-    @OneToOne(cascade=CascadeType.ALL)
     private UserTransformed assignee;
-    /*@JsonProperty("upvotes")
-    private Integer upvotes;
-    @JsonProperty("downvotes")
-    private Integer downvotes;*/
 
     @JsonProperty("votes")
     private Integer votes;
@@ -57,8 +50,6 @@ public class IssueTransformed {
     private String webUrl;
 
     @JsonProperty("comments")
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "issueId")
     private List<CommentTransformed> comments;
 
     public String getId() {
@@ -149,24 +140,10 @@ public class IssueTransformed {
         this.assignee = assignee;
     }
 
-    /*public Integer getUpvotes() {
-        return upvotes;
-    }
-
-    public void setUpvotes(Integer upvotes) {
-        this.upvotes = upvotes;
-    }
-
-    public Integer getDownvotes() {
-        return downvotes;
-    }
-
-    public void setDownvotes(Integer downvotes) {
-        this.downvotes = downvotes;
-    }*/
     public Integer getVotes() {
         return votes;
     }
+
     public void setVotes(Integer votes) {
         this.votes = votes;
     }
@@ -187,15 +164,15 @@ public class IssueTransformed {
         this.comments = comments;
     }
 
-    public IssueTransformed(Issue rawIssue) {
+    public IssueTransformed(Issue rawIssue, List<Comment> comments) {
         this.id = rawIssue.getId().toString();
         this.title = rawIssue.getTitle();
-        this.description = rawIssue.getBody()
-        ;
+        this.description = rawIssue.getBody();
         this.state = rawIssue.getState();
         this.createdAt = rawIssue.getCreatedAt();
         this.updatedAt = rawIssue.getUpdatedAt();
         this.closedAt = rawIssue.getClosedAt().toString();
+
         List<Object> l = rawIssue.getLabels();
         for (Object o : l) {
             this.labels.add(o.toString());
@@ -204,6 +181,11 @@ public class IssueTransformed {
         Integer votesUp = rawIssue.getReactions().getPlus1();
         Integer votesDown = rawIssue.getReactions().getMinus1();
         this.votes = votesUp+votesDown;
+
+        this.author = null;
+        this.assignee = rawIssue.getAssignee() != null ? new UserTransformed(rawIssue.getAssignee()) : null;
+
+
     }
 
     @Override
