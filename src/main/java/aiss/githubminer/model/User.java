@@ -48,6 +48,12 @@ public class User {
     @JsonProperty("site_admin")
     private Boolean siteAdmin;
 
+    @JsonProperty("name")
+    public String getNameByID(Integer id) {
+        UserData userData = 0; // need to find a UserData entry by ID!!
+        return userData.getName();
+    }
+
     @JsonProperty("login")
     public String getLogin() {
         return login;

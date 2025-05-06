@@ -31,7 +31,7 @@ public class UserTransformed {
     public UserTransformed(User rawUser) {
         this.id = rawUser.getId().toString();
         this.username = rawUser.getLogin();
-        this.name = rawUser.get
+        this.name = rawUser.getName(rawUser.getId());
         this.avatarUrl = rawUser.getAvatarUrl();
         this.webUrl = rawUser.getReposUrl();
     }
