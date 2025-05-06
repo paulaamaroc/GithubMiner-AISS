@@ -1,6 +1,6 @@
 package aiss.githubminer.controller;
 
-import aiss.githubminer.exception.ProjectNotFoundException;
+import aiss.githubminer.exception.*;
 import aiss.githubminer.model.*;
 import aiss.githubminer.modelTransformed.ProjectTransformed;
 import aiss.githubminer.service.GithubMinerService;
@@ -13,7 +13,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Map;
@@ -26,6 +32,9 @@ public class GitHubMinerController {
 
     @Autowired
     GithubMinerService githubMinerService;
+
+    @Autowired
+    RestTemplate template;
 
     @Value("${gitminer.base}")
     private String base;
@@ -78,8 +87,67 @@ public class GitHubMinerController {
                 .collect(Collectors.toMap(
                         IssueOuter -> IssueOuter.getId().toString(),
                         IssueOuter -> this.githubMinerService.get
-                ))
+                )
+                );
 
+    }
+
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "Success",
+                    content = {
+                            @Content(
+                                    schema = @Schema(implementation = ProjectTransformed.class),
+                                    mediaType = "application/json"
+                            ),
+                    }
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Bad Request",
+                    content = {
+                            @Content(
+                                    schema = @Schema()
+                            )
+                    }
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Not Found",
+                    content = {
+                            @Content(
+                                    schema = @Schema()
+                            )
+                    }
+            )
+    })
+    @PostMapping("/{owner}/{repoName}")
+    public ProjectTransformed insertOne(
+            @Parameter(description = "Owner of the project") @PathVariable String owner,
+            @Parameter(description = "Name of the project's repository") @PathVariable String repoName,
+            @Parameter(description = "Recent commits to return from the last X days, where X is sinceCommits") @RequestParam(name = "sinceCommits", required = false, defaultValue = "2") int sinceCommits,
+            @Parameter(description = "Recent issues to return from the last X days, where X is sinceIssues") @RequestParam(name = "sinceIssues", required = false, defaultValue = "20") int sinceIssues,
+            @Parameter(description = "Number of pages to retrieve") @RequestParam(defaultValue = "2") int maxPages
+    ) throws ProjectNotFoundException, ProjectBadRequestException {
+        ProjectTransformed project = this.findOne(owner, repoName, sinceCommits, sinceIssues, maxPages);
+
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            // BitBucket only allows once repository to be accessed with an Auth Token???
+            HttpEntity<ProjectTransformed> entity = new HttpEntity<>(project, headers);
+
+            ResponseEntity<ProjectTransformed> response = this.template.exchange(
+                    this.base,
+                    HttpMethod.POST,
+                    entity,
+                    ProjectTransformed.class
+            );
+
+            return response.getBody();
+        } catch (HttpClientErrorException.BadRequest e) {
+            throw new ProjectBadRequestException();
+        }
     }
 
 }
