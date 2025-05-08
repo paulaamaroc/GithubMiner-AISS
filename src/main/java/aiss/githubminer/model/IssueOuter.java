@@ -2,12 +2,9 @@
 package aiss.githubminer.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.DecimalMin;
 
+import javax.validation.constraints.DecimalMin;
 import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -35,10 +32,8 @@ public class IssueOuter {
     @JsonProperty("title")
     private String title;
     @JsonProperty("user")
-    @Valid
     private User user;
     @JsonProperty("labels")
-    @Valid
     private List<Object> labels;
     @JsonProperty("state")
     private String state;
@@ -47,7 +42,6 @@ public class IssueOuter {
     @JsonProperty("assignee")
     private Object assignee;
     @JsonProperty("assignees")
-    @Valid
     private List<Object> assignees;
     @JsonProperty("milestone")
     private Object milestone;
@@ -66,14 +60,12 @@ public class IssueOuter {
     @JsonProperty("draft")
     private Boolean draft;
     @JsonProperty("pull_request")
-    @Valid
     private PullRequest pullRequest;
     @JsonProperty("body")
     private Object body;
     @JsonProperty("closed_by")
     private Object closedBy;
     @JsonProperty("reactions")
-    @Valid
     private Reactions reactions;
     @JsonProperty("timeline_url")
     private String timelineUrl;

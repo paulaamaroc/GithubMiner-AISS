@@ -1,11 +1,10 @@
 
 package aiss.githubminer.model;
 
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.validation.Valid;
+
+import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class CommitOuter {
@@ -15,7 +14,6 @@ public class CommitOuter {
     @JsonProperty("node_id")
     private String nodeId;
     @JsonProperty("commit")
-    @Valid
     private Commit commit;
     @JsonProperty("url")
     private String url;
@@ -24,13 +22,10 @@ public class CommitOuter {
     @JsonProperty("comments_url")
     private String commentsUrl;
     @JsonProperty("author")
-    @Valid
     private Author__1 author;
     @JsonProperty("committer")
-    @Valid
     private Committer__1 committer;
     @JsonProperty("parents")
-    @Valid
     private List<Parent> parents;
 
     @JsonProperty("sha")

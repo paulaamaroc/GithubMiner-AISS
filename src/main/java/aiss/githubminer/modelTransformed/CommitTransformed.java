@@ -35,6 +35,7 @@ public class CommitTransformed {
     @JsonProperty("web_url")
     private String webUrl;
 
+    public CommitTransformed() {}
     public CommitTransformed( CommitOuter commit ){
         this.id = commit.getSha();
         String[] text = parseMessage(commit.getCommit().getMessage());

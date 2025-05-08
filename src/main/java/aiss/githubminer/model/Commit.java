@@ -2,31 +2,24 @@
 package aiss.githubminer.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import jakarta.validation.Valid;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Commit {
 
     @JsonProperty("author")
-    @Valid
     private Author author;
     @JsonProperty("committer")
-    @Valid
     private Committer committer;
     @JsonProperty("message")
     private String message;
     @JsonProperty("tree")
-    @Valid
     private Tree tree;
     @JsonProperty("url")
     private String url;
     @JsonProperty("comment_count")
     private Integer commentCount;
     @JsonProperty("verification")
-    @Valid
     private Verification verification;
 
     @JsonProperty("author")

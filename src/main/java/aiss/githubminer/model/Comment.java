@@ -2,10 +2,7 @@
 package aiss.githubminer.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import jakarta.validation.Valid;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Comment {
@@ -21,7 +18,6 @@ public class Comment {
     @JsonProperty("node_id")
     private String nodeId;
     @JsonProperty("user")
-    @Valid
     private User user;
     @JsonProperty("created_at")
     private String createdAt;
@@ -32,7 +28,6 @@ public class Comment {
     @JsonProperty("body")
     private String body;
     @JsonProperty("reactions")
-    @Valid
     private Reactions reactions;
     @JsonProperty("performed_via_github_app")
     private Object performedViaGithubApp;

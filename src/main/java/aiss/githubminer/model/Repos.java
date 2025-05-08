@@ -1,11 +1,10 @@
 
 package aiss.githubminer.model;
 
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.validation.Valid;
+
+import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Repos {
@@ -21,7 +20,6 @@ public class Repos {
     @JsonProperty("private")
     private Boolean _private;
     @JsonProperty("owner")
-    @Valid
     private Owner owner;
     @JsonProperty("html_url")
     private String htmlUrl;
@@ -158,7 +156,7 @@ public class Repos {
     @JsonProperty("web_commit_signoff_required")
     private Boolean webCommitSignoffRequired;
     @JsonProperty("topics")
-    @Valid
+
     private List<Object> topics;
     @JsonProperty("visibility")
     private String visibility;

@@ -1,6 +1,8 @@
 package aiss.githubminer.service;
 
 import aiss.githubminer.model.*; // import all classes
+import aiss.githubminer.modelTransformed.CommitTransformed;
+import aiss.githubminer.modelTransformed.IssueTransformed;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -10,10 +12,8 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.http.HttpHeaders;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class GithubMinerService {
@@ -64,5 +64,11 @@ public class GithubMinerService {
         return Arrays.stream(githubissues).toList();
     }
 
-    public List<Comment> getGitHubComments() {}
+    public List<Comment> getGitHubComments(String owner, String repoName) {
+        String uri = githubApiUri + owner + "/" + repoName + "/issues/comments";
+        HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+        Comment[] githubComments = restTemplate.exchange(uri, HttpMethod.GET, entity, Comment[].class).getBody();
+
+        return Arrays.stream(githubComments).toList();
+    }
 }

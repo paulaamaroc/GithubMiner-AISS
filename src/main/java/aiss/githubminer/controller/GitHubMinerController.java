@@ -2,6 +2,9 @@ package aiss.githubminer.controller;
 
 import aiss.githubminer.exception.*;
 import aiss.githubminer.model.*;
+import aiss.githubminer.modelTransformed.CommentTransformed;
+import aiss.githubminer.modelTransformed.CommitTransformed;
+import aiss.githubminer.modelTransformed.IssueTransformed;
 import aiss.githubminer.modelTransformed.ProjectTransformed;
 import aiss.githubminer.service.GithubMinerService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -41,7 +44,7 @@ public class GitHubMinerController {
 
     @Operation(
             summary = "Retrieve a project",
-            description = "Retrieve a project from Github, given its owner and its repository's name"
+            description = "Find a project from Github, given its owner and its repository's name"
     //        tags = { get }
     )
     @ApiResponses({
@@ -75,21 +78,16 @@ public class GitHubMinerController {
             @Parameter(description = "Recent issues to return from the last X days, where X is sinceIssues") @RequestParam(name = "sinceIssues", required = false, defaultValue = "20") int sinceIssues,
             @Parameter(description = "Number of pages to retrieve") @RequestParam(defaultValue = "2") int maxPages
     ) throws ProjectNotFoundException {
-        Repos project = this.githubMinerService.getGitHubRepo(owner, repoName, maxPages);
-
-        if(project == null){
+        Repos rawProject = this.githubMinerService.getGitHubRepo(owner, repoName, maxPages);
+        if(rawProject == null){
             throw new ProjectNotFoundException();
         }
 
-        List<CommitOuter> rawCommits = this.githubMinerService.getGitHubCommits(owner, repoName, sinceCommits, maxPages);
-        List<Issue> rawIssues = this.githubMinerService.getGitHubIssues(owner, repoName, sinceIssues, maxPages);
-        Map<String, List<Comment>> rawComments = rawIssues.stream()
-                .collect(Collectors.toMap(
-                        IssueOuter -> IssueOuter.getId().toString(),
-                        IssueOuter -> this.githubMinerService.get
-                )
-                );
+        List<CommitOuter> commits = githubMinerService.getGitHubCommits(owner, repoName, sinceCommits, maxPages);
+        List<Issue> issues = githubMinerService.getGitHubIssues(owner, repoName, sinceIssues, maxPages);
+        List<Comment> comments = githubMinerService.getGitHubComments(owner, repoName);
 
+        return new ProjectTransformed(rawProject, commits, issues, comments);
     }
 
     @ApiResponses({

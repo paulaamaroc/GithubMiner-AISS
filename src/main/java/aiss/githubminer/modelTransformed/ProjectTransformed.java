@@ -3,6 +3,8 @@ package aiss.githubminer.modelTransformed;
 import aiss.githubminer.model.*;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -31,21 +33,41 @@ public class ProjectTransformed {
             Repos rawProject,
             List<CommitOuter> rawCommits,
             List<Issue> rawIssues,
-            Map<String, List<Comment>> rawComments
+            List<Comment> rawComments
     ) {
         this.id = rawProject.getId().toString();
         this.name = rawProject.getName();
         this.webUrl = rawProject.getUrl();
         this.commits = this.parseCommits(rawCommits);
-        this.issues = this.parseIssues(rawIssues, rawComments)
+        this.issues = this.parseIssues(rawIssues, rawComments);
     }
 
     private List<CommitTransformed> parseCommits(List<CommitOuter> commits ){
         return commits.stream().map(CommitTransformed::new).collect(Collectors.toList());
     }
 
-    private List<IssueTransformed> parseIssues(List<Issue> issues, Map<String, List<Comment>> comments ){
-        return issues.stream().map(p -> new IssueTransformed((p, comments.get((p.getId().toString())))))
+    private List<IssueTransformed> parseIssues(List<Issue> issues, List<Comment> comments){
+        List<IssueTransformed> res = new ArrayList<IssueTransformed>();
+        Map<String, List<Comment>> aux = new HashMap<>();
+        for (Comment c: comments) {
+            String issueUrl = c.getIssueUrl();
+            String[] parts = issueUrl.split("/");
+            String issueId = parts[parts.length - 1];
+            if(aux.containsKey(issueId)){
+                aux.get(issueId).add(c);
+            } else {
+                aux.put(issueId, List.of(c));
+            }
+        }
+        for (Issue i: issues){
+            res.add(
+                    new IssueTransformed(
+                            i,
+                            aux.get(i.getId().toString())
+                    )
+            );
+        }
+        return res;
     }
 
     public String getId() {

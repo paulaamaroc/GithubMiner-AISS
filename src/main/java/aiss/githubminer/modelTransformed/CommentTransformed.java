@@ -1,15 +1,12 @@
 package aiss.githubminer.modelTransformed;
 
 import aiss.githubminer.model.Comment;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotEmpty;
 
 
 public class CommentTransformed {
 
-    @Id
+
     @JsonProperty("id")
     private String id;
 
@@ -54,12 +51,11 @@ public class CommentTransformed {
         this.updatedAt = updatedAt;
     }
 
-    public CommentTransformed( Comment rawComment) {
+    public CommentTransformed( Comment rawComment ) {
         this.id = rawComment.getId().toString();
         this.body = rawComment.getBody();
         this.createdAt = rawComment.getCreatedAt();
         this.updatedAt = rawComment.getUpdatedAt();
-
     }
 
 

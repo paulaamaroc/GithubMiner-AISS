@@ -2,10 +2,7 @@
 package aiss.githubminer.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -14,67 +11,91 @@ public class Issue {
 
     @JsonProperty("url")
     private String url;
+
     @JsonProperty("repository_url")
     private String repositoryUrl;
+
     @JsonProperty("labels_url")
     private String labelsUrl;
+
     @JsonProperty("comments_url")
     private String commentsUrl;
+
     @JsonProperty("events_url")
     private String eventsUrl;
+
     @JsonProperty("html_url")
     private String htmlUrl;
+
     @JsonProperty("id")
     private Integer id;
+
     @JsonProperty("node_id")
     private String nodeId;
+
     @JsonProperty("number")
     private Integer number;
+
     @JsonProperty("title")
     private String title;
+
     @JsonProperty("user")
-    @Valid
     private User user;
+
     @JsonProperty("labels")
-    @Valid
     private List<Object> labels;
+
     @JsonProperty("state")
     private String state;
+
     @JsonProperty("locked")
     private Boolean locked;
+
     @JsonProperty("assignee")
     private Object assignee;
+
     @JsonProperty("assignees")
-    @Valid
     private List<Object> assignees;
+
     @JsonProperty("milestone")
     private Object milestone;
+
     @JsonProperty("comments")
     private Integer comments;
+
     @JsonProperty("created_at")
     private String createdAt;
+
     @JsonProperty("updated_at")
     private String updatedAt;
+
     @JsonProperty("closed_at")
     private Object closedAt;
+
     @JsonProperty("author_association")
     private String authorAssociation;
+
     @JsonProperty("active_lock_reason")
     private Object activeLockReason;
+
     @JsonProperty("sub_issues_summary")
-    @Valid
     private SubIssuesSummary subIssuesSummary;
+
     @JsonProperty("body")
     private String body;
+
     @JsonProperty("closed_by")
     private Object closedBy;
+
     @JsonProperty("reactions")
-    @Valid
     private Reactions reactions;
+
     @JsonProperty("timeline_url")
     private String timelineUrl;
+
     @JsonProperty("performed_via_github_app")
     private Object performedViaGithubApp;
+
     @JsonProperty("state_reason")
     private Object stateReason;
 
