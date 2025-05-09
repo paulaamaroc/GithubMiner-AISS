@@ -3,6 +3,7 @@ package aiss.githubminer.modelTransformed;
 import aiss.githubminer.model.Comment;
 import aiss.githubminer.model.Issue;
 import aiss.githubminer.model.User;
+import aiss.githubminer.model.UserData;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
@@ -184,7 +185,7 @@ public class IssueTransformed {
         this.votes = votesUp+votesDown;
 
         this.author = null;
-        this.assignee = rawIssue.getAssignee() != null ? new UserTransformed((User) rawIssue.getAssignee()) : null;
+        this.assignee = rawIssue.getAssignee() != null ? new UserTransformed((UserData) rawIssue.getAssignee()) : null;
 
         this.comments = rawComments.stream().map(CommentTransformed::new).toList();
 

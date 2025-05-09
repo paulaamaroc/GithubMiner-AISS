@@ -2,9 +2,7 @@
 package aiss.githubminer.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class User {
@@ -49,10 +47,13 @@ public class User {
     private Boolean siteAdmin;
 
     @JsonProperty("name")
-    public String getNameByID(Integer id) {
-        UserData userData = 0; // need to find a UserData entry by ID!!
-        return userData.getName();
-    }
+    private String name;
+
+    @JsonProperty("name")
+    public String getName() {return name;}
+
+    @JsonProperty("name")
+    public void setName(String name) {this.name = name;}
 
     @JsonProperty("login")
     public String getLogin() {

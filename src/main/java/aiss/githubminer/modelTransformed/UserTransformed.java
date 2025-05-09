@@ -1,6 +1,7 @@
 package aiss.githubminer.modelTransformed;
 
 import aiss.githubminer.model.User;
+import aiss.githubminer.model.UserData;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
   // Watch out: User is a reserved keyword in H2
@@ -23,10 +24,10 @@ public class UserTransformed {
     private String webUrl;
 
     public UserTransformed() {}
-    public UserTransformed(User rawUser) {
+    public UserTransformed(UserData rawUser) {
         this.id = rawUser.getId().toString();
         this.username = rawUser.getLogin();
-        this.name = rawUser.getName(rawUser.getId());
+        this.name = rawUser.getName();
         this.avatarUrl = rawUser.getAvatarUrl();
         this.webUrl = rawUser.getReposUrl();
     }
