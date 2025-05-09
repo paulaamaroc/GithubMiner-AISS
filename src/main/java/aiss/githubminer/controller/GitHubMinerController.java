@@ -45,7 +45,6 @@ public class GitHubMinerController {
     @Operation(
             summary = "Retrieve a project",
             description = "Find a project from Github, given its owner and its repository's name"
-    //        tags = { get }
     )
     @ApiResponses({
             @ApiResponse(
@@ -90,6 +89,10 @@ public class GitHubMinerController {
         return new ProjectTransformed(rawProject, commits, issues, comments);
     }
 
+    @Operation(
+            summary = "Insert a project",
+            description = "Insert a project from Github, given its owner and its repository's name"
+    )
     @ApiResponses({
             @ApiResponse(
                     responseCode = "201",
