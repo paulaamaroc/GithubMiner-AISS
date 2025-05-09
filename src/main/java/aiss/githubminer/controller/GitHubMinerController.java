@@ -135,7 +135,6 @@ public class GitHubMinerController {
 
         try {
             HttpHeaders headers = new HttpHeaders();
-            // BitBucket only allows once repository to be accessed with an Auth Token???
             HttpEntity<ProjectTransformed> entity = new HttpEntity<>(project, headers);
 
             ResponseEntity<ProjectTransformed> response = this.template.exchange(

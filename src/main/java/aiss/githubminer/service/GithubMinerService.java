@@ -21,7 +21,7 @@ public class GithubMinerService {
     @Autowired
     RestTemplate restTemplate;
 
-//    @Value("${githubminer.token}")
+//    @Value("TOKEN_ELIMINADO")
 //    private String githubToken;
 
     @Value("${githubminer.uri}")
