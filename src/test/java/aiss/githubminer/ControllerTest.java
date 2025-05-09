@@ -23,25 +23,29 @@ public class ControllerTest {
 
     @Value("spring-framework")
     private String repoName;
+
     @Value("1")
     private int maxPages;
 
     @Value("1")
     private int sinceCommits;
 
+    @Value("10")
+    private int sinceIssues;
+
     @Test
-    @DisplayName("Fetch comments from GitHubMiner")
+    @DisplayName("Fetch commits from GitHubMiner")
     void fetchCommitsFromGitHubMiner() {
-        List<CommitOuter> comments = githubMinerService.getGitHubCommits(ownerLogin, repoName, sinceCommits, maxPages);
-        System.out.println(comments);
-        assertNotNull(comments);
-        comments.forEach(comment -> assertNotNull(comment.getAuthor()));
+        List<CommitOuter> commits = githubMinerService.getGitHubCommits(ownerLogin, repoName, sinceCommits, maxPages);
+        System.out.println(commits);
+        assertNotNull(commits);
+        commits.forEach(comment -> assertNotNull(comment.getAuthor()));
     }
 
     @Test
     @DisplayName("Fetch issues from GitHubMiner")
     void fetchIssuesFromGitHubMiner() {
-        List<Issue> issues = githubMinerService.getGitHubIssues(ownerLogin, repoName, sinceCommits, maxPages);
+        List<Issue> issues = githubMinerService.getGitHubIssues(ownerLogin, repoName, sinceIssues, maxPages);
         System.out.println(issues);
         assertNotNull(issues);
         issues.forEach(issue -> assertNotNull(issue.getId()));
@@ -57,7 +61,7 @@ public class ControllerTest {
     }
 
     @Test
-    @DisplayName("Fetch projects from GitHubMiner")
+    @DisplayName("Fetch comments from GitHubMiner")
     void fetchCommentsFromGitHubMiner() {
         List<Comment> comments = githubMinerService.getGitHubComments(ownerLogin, repoName);
         System.out.println(comments);
