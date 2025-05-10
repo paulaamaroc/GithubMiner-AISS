@@ -5,17 +5,17 @@ import aiss.githubminer.model.Issue;
 import aiss.githubminer.model.User;
 import aiss.githubminer.model.UserData;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 
 public class IssueTransformed {
 
     @JsonProperty("id")
     private String id;
-
-    @JsonProperty("ref_id")
-    private String refId;
 
     @JsonProperty("title")
     private String title;
@@ -59,14 +59,6 @@ public class IssueTransformed {
 
     public void setId(String id) {
         this.id = id;
-    }
-
-    public String getRefId() {
-        return refId;
-    }
-
-    public void setRefId(String refId) {
-        this.refId = refId;
     }
 
     public String getTitle() {
@@ -173,21 +165,33 @@ public class IssueTransformed {
         this.state = rawIssue.getState();
         this.createdAt = rawIssue.getCreatedAt();
         this.updatedAt = rawIssue.getUpdatedAt();
-        this.closedAt = rawIssue.getClosedAt().toString();
+        this.closedAt = (rawIssue.getClosedAt() == null) ? "Not Closed" : rawIssue.getClosedAt().toString();
+
+        this.labels = new ArrayList<>();
 
         List<Object> l = rawIssue.getLabels();
         for (Object o : l) {
             this.labels.add(o.toString());
         }
 
-        Integer votesUp = rawIssue.getReactions().getPlus1();
-        Integer votesDown = rawIssue.getReactions().getMinus1();
-        this.votes = votesUp+votesDown;
+        this.votes = rawIssue.getReactions().getTotalCount();
 
-        this.author = null;
-        this.assignee = rawIssue.getAssignee() != null ? new UserTransformed((UserData) rawIssue.getAssignee()) : null;
+        if (rawIssue.getUser() instanceof User) {
+            // Map to UserData
+            ObjectMapper objectMapper = new ObjectMapper();
+            this.author = new UserTransformed(objectMapper.convertValue(rawIssue.getUser(), UserData.class));
+        } else {
+            this.author = rawIssue.getUser() != null ? new UserTransformed((UserData) rawIssue.getAssignee()) : null;
+        }
 
-        this.comments = rawComments.stream().map(CommentTransformed::new).toList();
+        if (rawIssue.getAssignee() instanceof Map) {
+            // Map to UserData
+            ObjectMapper objectMapper = new ObjectMapper();
+            this.assignee = new UserTransformed(objectMapper.convertValue(rawIssue.getAssignee(), UserData.class));
+        } else {
+            this.assignee = rawIssue.getAssignee() != null ? new UserTransformed((UserData) rawIssue.getAssignee()) : null;
+        }
+        this.comments = (rawComments != null) ? rawComments.stream().map(CommentTransformed::new).toList() : new ArrayList<>();
 
     }
 
@@ -198,10 +202,6 @@ public class IssueTransformed {
         sb.append("id");
         sb.append('=');
         sb.append(((this.id == null) ? "<null>" : this.id));
-        sb.append(',');
-        sb.append("refId");
-        sb.append('=');
-        sb.append(((this.refId == null) ? "<null>" : this.refId));
         sb.append(',');
         sb.append("title");
         sb.append('=');

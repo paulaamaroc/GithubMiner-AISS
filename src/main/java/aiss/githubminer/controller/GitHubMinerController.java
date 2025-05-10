@@ -16,10 +16,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
@@ -124,6 +121,7 @@ public class GitHubMinerController {
             )
     })
     @PostMapping("/{owner}/{repoName}")
+    @ResponseStatus(HttpStatus.CREATED)
     public ProjectTransformed insertOne(
             @Parameter(description = "Owner of the project") @PathVariable String owner,
             @Parameter(description = "Name of the project's repository") @PathVariable String repoName,

@@ -34,46 +34,72 @@ public class GithubMinerService {
 //        return  headers;
 //    }
 
-    public Repos getGitHubRepo(String owner, String repoName, int maxPages) {
-        String uri = githubApiUri + owner + "/" + repoName + "?per_page=" + maxPages;
-        // Repos repos = restTemplate.getForObject(uri, Repos.class);
+    public Repos getGitHubRepo(String owner, String repoName, int maxPages)
+    {
+        try{
+            String uri = githubApiUri + owner + "/" + repoName + "?per_page=" + maxPages;
+            // Repos repos = restTemplate.getForObject(uri, Repos.class);
 
-        // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-        HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
-        Repos repos = restTemplate.exchange(uri, HttpMethod.GET, entity, Repos.class).getBody();
+            // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+            HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
+            Repos repos = restTemplate.exchange(uri, HttpMethod.GET, entity, Repos.class).getBody();
 
-        return repos;
+            return repos;
+        }
+        catch (Exception e) {
+            return null;
+        }
+
     }
 
-    public List<CommitOuter> getGitHubCommits(String owner, String repoName, int sinceCommits, int maxPages) {
-        String uri = githubApiUri + owner + "/" + repoName + "/commits?since=" + LocalDate.now().minusDays(sinceCommits)+"&per_page=" + maxPages;
-        // CommitOuter[] githubcommits = restTemplate.getForObject(uri, CommitOuter[].class);
+    public List<CommitOuter> getGitHubCommits(String owner, String repoName, int sinceCommits, int maxPages)
+    {
+        try{
+            String uri = githubApiUri + owner + "/" + repoName + "/commits?since=" + LocalDate.now().minusDays(sinceCommits)+"&per_page=" + maxPages;
+            // CommitOuter[] githubcommits = restTemplate.getForObject(uri, CommitOuter[].class);
 
-        // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-        HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
-        CommitOuter[] githubcommits = restTemplate.exchange(uri, HttpMethod.GET, entity, CommitOuter[].class).getBody();
+            // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+            HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
+            CommitOuter[] githubcommits = restTemplate.exchange(uri, HttpMethod.GET, entity, CommitOuter[].class).getBody();
 
-        return Arrays.stream(githubcommits).toList();
+            return Arrays.stream(githubcommits).toList();
+        }
+        catch (Exception e) {
+            return null;
+        }
     }
 
-    public List<Issue> getGitHubIssues(String owner, String repoName, int sinceIssues, int maxPages) {
-        String uri = githubApiUri + owner + "/" + repoName + "/issues?since=" + LocalDate.now().minusDays(sinceIssues)+"&per_page=" + maxPages;
-        // IssueOuter[] githubissues = restTemplate.getForObject(uri, IssueOuter[].class);
+    public List<Issue> getGitHubIssues(String owner, String repoName, int sinceIssues, int maxPages)
+    {
+        try{
+            String uri = githubApiUri + owner + "/" + repoName + "/issues?since=" + LocalDate.now().minusDays(sinceIssues)+"&per_page=" + maxPages;
+            // IssueOuter[] githubissues = restTemplate.getForObject(uri, IssueOuter[].class);
 
-        // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-        HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
-        Issue[] githubissues = restTemplate.exchange(uri, HttpMethod.GET, entity, Issue[].class).getBody();
+            // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+            HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
+            Issue[] githubissues = restTemplate.exchange(uri, HttpMethod.GET, entity, Issue[].class).getBody();
 
-        return Arrays.stream(githubissues).toList();
+            return Arrays.stream(githubissues).toList();
+        }
+        catch (Exception e) {
+            return null;
+        }
     }
 
-    public List<Comment> getGitHubComments(String owner, String repoName) {
-        String uri = githubApiUri + owner + "/" + repoName + "/issues/comments";
+    public List<Comment> getGitHubComments(String owner, String repoName)
+    {
+        try{
 
-        // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-        HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
-        Comment[] githubComments = restTemplate.exchange(uri, HttpMethod.GET, entity, Comment[].class).getBody();
+            String uri = githubApiUri + owner + "/" + repoName + "/issues/comments";
 
-        return Arrays.stream(githubComments).toList();
+            // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+            HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
+            Comment[] githubComments = restTemplate.exchange(uri, HttpMethod.GET, entity, Comment[].class).getBody();
+
+            return Arrays.stream(githubComments).toList();
+        }
+        catch (Exception e) {
+            return null;
+        }
     }
 }

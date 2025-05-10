@@ -56,7 +56,7 @@ public class ProjectTransformed {
             if(aux.containsKey(issueId)){
                 aux.get(issueId).add(c);
             } else {
-                aux.put(issueId, List.of(c));
+                aux.put(issueId, new ArrayList<>(List.of(c)));
             }
         }
         for (Issue i: issues){
