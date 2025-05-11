@@ -21,18 +21,18 @@ public class GithubMinerService {
     @Autowired
     RestTemplate restTemplate;
 
-//    @Value("TOKEN_ELIMINADO")
-//    private String githubToken;
+    @Value("TOKEN_ELIMINADO")
+    private String githubToken;
 
     @Value("${githubminer.uri}")
     private String githubApiUri;
 
-//    private HttpHeaders createHeaders(){
-//        HttpHeaders headers = new HttpHeaders();
-//        headers.set("Authorization", "Bearer " + githubToken);
-//        headers.set("Accept", "application/vnd.github+json");
-//        return  headers;
-//    }
+    private HttpHeaders createHeaders(){
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("Authorization", "Bearer " + githubToken);
+        headers.set("Accept", "application/vnd.github+json");
+        return  headers;
+    }
 
     public Repos getGitHubRepo(String owner, String repoName, int maxPages)
     {
@@ -40,8 +40,8 @@ public class GithubMinerService {
             String uri = githubApiUri + owner + "/" + repoName + "?per_page=" + maxPages;
             // Repos repos = restTemplate.getForObject(uri, Repos.class);
 
-            // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-            HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
+            HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+            // HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
             Repos repos = restTemplate.exchange(uri, HttpMethod.GET, entity, Repos.class).getBody();
 
             return repos;
@@ -58,8 +58,8 @@ public class GithubMinerService {
             String uri = githubApiUri + owner + "/" + repoName + "/commits?since=" + LocalDate.now().minusDays(sinceCommits)+"&per_page=" + maxPages;
             // CommitOuter[] githubcommits = restTemplate.getForObject(uri, CommitOuter[].class);
 
-            // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-            HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
+            HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+            // HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
             CommitOuter[] githubcommits = restTemplate.exchange(uri, HttpMethod.GET, entity, CommitOuter[].class).getBody();
 
             return Arrays.stream(githubcommits).toList();
@@ -75,8 +75,8 @@ public class GithubMinerService {
             String uri = githubApiUri + owner + "/" + repoName + "/issues?since=" + LocalDate.now().minusDays(sinceIssues)+"&per_page=" + maxPages;
             // IssueOuter[] githubissues = restTemplate.getForObject(uri, IssueOuter[].class);
 
-            // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-            HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
+            HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+            // HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
             Issue[] githubissues = restTemplate.exchange(uri, HttpMethod.GET, entity, Issue[].class).getBody();
 
             return Arrays.stream(githubissues).toList();
@@ -92,8 +92,8 @@ public class GithubMinerService {
 
             String uri = githubApiUri + owner + "/" + repoName + "/issues/comments";
 
-            // HttpEntity<String> entity = new HttpEntity<>(createHeaders());
-            HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
+            HttpEntity<String> entity = new HttpEntity<>(createHeaders());
+            // HttpEntity<String> entity = new HttpEntity<>(new HttpHeaders());
             Comment[] githubComments = restTemplate.exchange(uri, HttpMethod.GET, entity, Comment[].class).getBody();
 
             return Arrays.stream(githubComments).toList();
