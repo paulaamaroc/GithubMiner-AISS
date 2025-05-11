@@ -1,7 +1,10 @@
 package aiss.githubminer.modelTransformed;
 
 import aiss.githubminer.model.Comment;
+import aiss.githubminer.model.User;
+import aiss.githubminer.model.UserData;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 public class CommentTransformed {
@@ -18,6 +21,9 @@ public class CommentTransformed {
 
     @JsonProperty("updated_at")
     private String updatedAt;
+
+    @JsonProperty("author")
+    private UserTransformed author;
 
     public String getId() {
         return id;
@@ -56,9 +62,10 @@ public class CommentTransformed {
         this.body = rawComment.getBody();
         this.createdAt = rawComment.getCreatedAt();
         this.updatedAt = rawComment.getUpdatedAt();
+        this.author = rawComment.getUser() != null
+                ? new UserTransformed(UserData.toUserData(rawComment.getUser()))
+                : null;
     }
-
-
 
     @Override
     public String toString() {

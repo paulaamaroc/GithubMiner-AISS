@@ -28,7 +28,6 @@ public class ProjectTransformed {
     @JsonProperty("issues")
     private List<IssueTransformed> issues;
 
-    public ProjectTransformed() {}
     public ProjectTransformed(
             Repos rawProject,
             List<CommitOuter> rawCommits,

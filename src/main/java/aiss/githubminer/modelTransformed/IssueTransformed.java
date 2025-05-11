@@ -176,13 +176,9 @@ public class IssueTransformed {
 
         this.votes = rawIssue.getReactions().getTotalCount();
 
-        if (rawIssue.getUser() instanceof User) {
-            // Map to UserData
-            ObjectMapper objectMapper = new ObjectMapper();
-            this.author = new UserTransformed(objectMapper.convertValue(rawIssue.getUser(), UserData.class));
-        } else {
-            this.author = rawIssue.getUser() != null ? new UserTransformed((UserData) rawIssue.getAssignee()) : null;
-        }
+        this.author = rawIssue.getUser() != null
+                ? new UserTransformed(UserData.toUserData(rawIssue.getUser()))
+                : null;
 
         if (rawIssue.getAssignee() instanceof Map) {
             // Map to UserData
@@ -191,6 +187,7 @@ public class IssueTransformed {
         } else {
             this.assignee = rawIssue.getAssignee() != null ? new UserTransformed((UserData) rawIssue.getAssignee()) : null;
         }
+
         this.comments = (rawComments != null) ? rawComments.stream().map(CommentTransformed::new).toList() : new ArrayList<>();
 
     }
