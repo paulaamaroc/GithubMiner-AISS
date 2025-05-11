@@ -17,10 +17,10 @@ public class CommentTransformed {
     private String body;
 
     @JsonProperty("created_at")
-    private String createdAt;
+    private String created_at;
 
     @JsonProperty("updated_at")
-    private String updatedAt;
+    private String updated_at;
 
     @JsonProperty("author")
     private UserTransformed author;
@@ -41,27 +41,27 @@ public class CommentTransformed {
         this.body = body;
     }
 
-    public String getCreatedAt() {
-        return createdAt;
+    public String getcreated_at() {
+        return created_at;
     }
 
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
+    public void setcreated_at(String created_at) {
+        this.created_at = created_at;
     }
 
-    public String getUpdatedAt() {
-        return updatedAt;
+    public String getupdated_at() {
+        return updated_at;
     }
 
-    public void setUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
+    public void setupdated_at(String updated_at) {
+        this.updated_at = updated_at;
     }
 
     public CommentTransformed( Comment rawComment ) {
         this.id = rawComment.getId().toString();
         this.body = rawComment.getBody();
-        this.createdAt = rawComment.getCreatedAt();
-        this.updatedAt = rawComment.getUpdatedAt();
+        this.created_at = rawComment.getCreatedAt();
+        this.updated_at = rawComment.getUpdatedAt();
         this.author = rawComment.getUser() != null
                 ? new UserTransformed(UserData.toUserData(rawComment.getUser()))
                 : null;
@@ -83,13 +83,13 @@ public class CommentTransformed {
         // sb.append('=');
         // sb.append(((this.author == null) ? "<null>" : this.author));
         // sb.append(',');
-        sb.append("createdAt");
+        sb.append("created_at");
         sb.append('=');
-        sb.append(((this.createdAt == null) ? "<null>" : this.createdAt));
+        sb.append(((this.created_at == null) ? "<null>" : this.created_at));
         sb.append(',');
-        sb.append("updatedAt");
+        sb.append("updated_at");
         sb.append('=');
-        sb.append(((this.updatedAt == null) ? "<null>" : this.updatedAt));
+        sb.append(((this.updated_at == null) ? "<null>" : this.updated_at));
         sb.append(',');
         if (sb.charAt((sb.length() - 1)) == ',') {
             sb.setCharAt((sb.length() - 1), ']');

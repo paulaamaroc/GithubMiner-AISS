@@ -18,18 +18,18 @@ public class UserTransformed {
     private String name;
 
     @JsonProperty("avatar_url")
-    private String avatarUrl;
+    private String avatar_url;
 
     @JsonProperty("web_url")
-    private String webUrl;
+    private String web_url;
 
     public UserTransformed() {}
     public UserTransformed(UserData rawUser) {
         this.id = rawUser.getId().toString();
         this.username = rawUser.getLogin();
         this.name = rawUser.getName();
-        this.avatarUrl = rawUser.getAvatarUrl();
-        this.webUrl = rawUser.getReposUrl();
+        this.avatar_url = rawUser.getAvatarUrl();
+        this.web_url = rawUser.getReposUrl();
     }
 
 
@@ -57,20 +57,20 @@ public class UserTransformed {
         this.name = name;
     }
 
-    public String getAvatarUrl() {
-        return avatarUrl;
+    public String getavatar_url() {
+        return avatar_url;
     }
 
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setavatar_url(String avatar_url) {
+        this.avatar_url = avatar_url;
     }
 
-    public String getWebUrl() {
-        return webUrl;
+    public String getweb_url() {
+        return web_url;
     }
 
-    public void setWebUrl(String webUrl) {
-        this.webUrl = webUrl;
+    public void setweb_url(String web_url) {
+        this.web_url = web_url;
     }
 
     @Override
@@ -89,13 +89,13 @@ public class UserTransformed {
         sb.append('=');
         sb.append(((this.name == null)?"<null>":this.name));
         sb.append(',');
-        sb.append("avatarUrl");
+        sb.append("avatar_url");
         sb.append('=');
-        sb.append(((this.avatarUrl == null)?"<null>":this.avatarUrl));
+        sb.append(((this.avatar_url == null)?"<null>":this.avatar_url));
         sb.append(',');
-        sb.append("webUrl");
+        sb.append("web_url");
         sb.append('=');
-        sb.append(((this.webUrl == null)?"<null>":this.webUrl));
+        sb.append(((this.web_url == null)?"<null>":this.web_url));
         sb.append(',');
         if (sb.charAt((sb.length()- 1)) == ',') {
             sb.setCharAt((sb.length()- 1), ']');

@@ -27,13 +27,13 @@ public class IssueTransformed {
     private String state;
 
     @JsonProperty("created_at")
-    private String createdAt;
+    private String created_at;
 
     @JsonProperty("updated_at")
-    private String updatedAt;
+    private String updated_at;
 
     @JsonProperty("closed_at")
-    private String closedAt;
+    private String closed_at;
 
     @JsonProperty("labels")
     private List<String> labels;
@@ -46,9 +46,6 @@ public class IssueTransformed {
 
     @JsonProperty("votes")
     private Integer votes;
-
-    @JsonProperty("web_url")
-    private String webUrl;
 
     @JsonProperty("comments")
     private List<CommentTransformed> comments;
@@ -85,28 +82,28 @@ public class IssueTransformed {
         this.state = state;
     }
 
-    public String getCreatedAt() {
-        return createdAt;
+    public String getcreated_at() {
+        return created_at;
     }
 
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
+    public void setcreated_at(String created_at) {
+        this.created_at = created_at;
     }
 
-    public String getUpdatedAt() {
-        return updatedAt;
+    public String getupdated_at() {
+        return updated_at;
     }
 
-    public void setUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
+    public void setupdated_at(String updated_at) {
+        this.updated_at = updated_at;
     }
 
-    public String getClosedAt() {
-        return closedAt;
+    public String getclosed_at() {
+        return closed_at;
     }
 
-    public void setClosedAt(String closedAt) {
-        this.closedAt = closedAt;
+    public void setclosed_at(String closed_at) {
+        this.closed_at = closed_at;
     }
 
     public List<String> getLabels() {
@@ -141,14 +138,6 @@ public class IssueTransformed {
         this.votes = votes;
     }
 
-    public String getWebUrl() {
-        return webUrl;
-    }
-
-    public void setWebUrl(String webUrl) {
-        this.webUrl = webUrl;
-    }
-
     public List<CommentTransformed> getComments() {
         return comments;
     }
@@ -163,9 +152,9 @@ public class IssueTransformed {
         this.title = rawIssue.getTitle();
         this.description = rawIssue.getBody();
         this.state = rawIssue.getState();
-        this.createdAt = rawIssue.getCreatedAt();
-        this.updatedAt = rawIssue.getUpdatedAt();
-        this.closedAt = (rawIssue.getClosedAt() == null) ? "Not Closed" : rawIssue.getClosedAt().toString();
+        this.created_at = rawIssue.getCreatedAt();
+        this.updated_at = rawIssue.getUpdatedAt();
+        this.closed_at = (rawIssue.getClosedAt() == null) ? "Not Closed" : rawIssue.getClosedAt().toString();
 
         this.labels = new ArrayList<>();
 
@@ -212,17 +201,17 @@ public class IssueTransformed {
         sb.append('=');
         sb.append(((this.state == null) ? "<null>" : this.state));
         sb.append(',');
-        sb.append("createdAt");
+        sb.append("created_at");
         sb.append('=');
-        sb.append(((this.createdAt == null) ? "<null>" : this.createdAt));
+        sb.append(((this.created_at == null) ? "<null>" : this.created_at));
         sb.append(',');
-        sb.append("updatedAt");
+        sb.append("updated_at");
         sb.append('=');
-        sb.append(((this.updatedAt == null) ? "<null>" : this.updatedAt));
+        sb.append(((this.updated_at == null) ? "<null>" : this.updated_at));
         sb.append(',');
-        sb.append("closedAt");
+        sb.append("closed_at");
         sb.append('=');
-        sb.append(((this.closedAt == null) ? "<null>" : this.closedAt));
+        sb.append(((this.closed_at == null) ? "<null>" : this.closed_at));
         sb.append(',');
         sb.append("labels");
         sb.append('=');

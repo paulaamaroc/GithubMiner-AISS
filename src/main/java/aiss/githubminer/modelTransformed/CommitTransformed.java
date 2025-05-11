@@ -15,39 +15,26 @@ public class CommitTransformed {
     private String message;
 
     @JsonProperty("author_name")
-    private String authorName;
+    private String author_name;
 
     @JsonProperty("author_email")
-    private String authorEmail;
+    private String author_email;
 
     @JsonProperty("authored_date")
-    private String authoredDate;
-
-    @JsonProperty("committer_name")
-    private String committerName;
-
-    @JsonProperty("committer_email")
-    private String committerEmail;
-
-    @JsonProperty("committed_date")
-    private String committedDate;
+    private String authored_date;
 
     @JsonProperty("web_url")
-    private String webUrl;
+    private String web_url;
 
-    public CommitTransformed() {}
     public CommitTransformed( CommitOuter commit ){
         this.id = commit.getSha();
         String[] text = parseMessage(commit.getCommit().getMessage());
         this.title = text[0];
         this.message = text[1];
-        this.authorName = commit.getCommit().getAuthor().getName();
-        this.authorEmail = commit.getCommit().getAuthor().getEmail();
-        this.authoredDate = commit.getCommit().getAuthor().getDate();
-        this.committerName = commit.getCommit().getCommitter().getName();
-        this.committerEmail = commit.getCommit().getCommitter().getEmail();
-        this.committedDate = commit.getCommit().getCommitter().getDate();
-        this.webUrl = commit.getCommit().getUrl();
+        this.author_name = commit.getCommit().getAuthor().getName();
+        this.author_email = commit.getCommit().getAuthor().getEmail();
+        this.authored_date = commit.getCommit().getAuthor().getDate();
+        this.web_url = commit.getCommit().getUrl();
     }
 
 
@@ -85,60 +72,36 @@ public class CommitTransformed {
         this.message = message;
     }
 
-    public String getAuthorName() {
-        return authorName;
+    public String getauthor_name() {
+        return author_name;
     }
 
-    public void setAuthorName(String authorName) {
-        this.authorName = authorName;
+    public void setauthor_name(String author_name) {
+        this.author_name = author_name;
     }
 
-    public String getAuthorEmail() {
-        return authorEmail;
+    public String getauthor_email() {
+        return author_email;
     }
 
-    public void setAuthorEmail(String authorEmail) {
-        this.authorEmail = authorEmail;
+    public void setauthor_email(String author_email) {
+        this.author_email = author_email;
     }
 
-    public String getAuthoredDate() {
-        return authoredDate;
+    public String getauthored_date() {
+        return authored_date;
     }
 
-    public void setAuthoredDate(String authoredDate) {
-        this.authoredDate = authoredDate;
+    public void setauthored_date(String authored_date) {
+        this.authored_date = authored_date;
     }
 
-    public String getCommitterName() {
-        return committerName;
+    public String getweb_url() {
+        return web_url;
     }
 
-    public void setCommitterName(String committerName) {
-        this.committerName = committerName;
-    }
-
-    public String getCommitterEmail() {
-        return committerEmail;
-    }
-
-    public void setCommitterEmail(String committerEmail) {
-        this.committerEmail = committerEmail;
-    }
-
-    public String getCommittedDate() {
-        return committedDate;
-    }
-
-    public void setCommittedDate(String committedDate) {
-        this.committedDate = committedDate;
-    }
-
-    public String getWebUrl() {
-        return webUrl;
-    }
-
-    public void setWebUrl(String webUrl) {
-        this.webUrl = webUrl;
+    public void setweb_url(String web_url) {
+        this.web_url = web_url;
     }
 
     @Override
@@ -157,33 +120,21 @@ public class CommitTransformed {
         sb.append('=');
         sb.append(((this.message == null) ? "<null>" : this.message));
         sb.append(',');
-        sb.append("authorName");
+        sb.append("author_name");
         sb.append('=');
-        sb.append(((this.authorName == null) ? "<null>" : this.authorName));
+        sb.append(((this.author_name == null) ? "<null>" : this.author_name));
         sb.append(',');
-        sb.append("authorEmail");
+        sb.append("author_email");
         sb.append('=');
-        sb.append(((this.authorEmail == null) ? "<null>" : this.authorEmail));
+        sb.append(((this.author_email == null) ? "<null>" : this.author_email));
         sb.append(',');
-        sb.append("authoredDate");
+        sb.append("authored_date");
         sb.append('=');
-        sb.append(((this.authoredDate == null) ? "<null>" : this.authoredDate));
+        sb.append(((this.authored_date == null) ? "<null>" : this.authored_date));
         sb.append(',');
-        sb.append("committerName");
+        sb.append("web_url");
         sb.append('=');
-        sb.append(((this.committerName == null) ? "<null>" : this.committerName));
-        sb.append(',');
-        sb.append("committerEmail");
-        sb.append('=');
-        sb.append(((this.committerEmail == null) ? "<null>" : this.committerEmail));
-        sb.append(',');
-        sb.append("committedDate");
-        sb.append('=');
-        sb.append(((this.committedDate == null) ? "<null>" : this.committedDate));
-        sb.append(',');
-        sb.append("webUrl");
-        sb.append('=');
-        sb.append(((this.webUrl == null) ? "<null>" : this.webUrl));
+        sb.append(((this.web_url == null) ? "<null>" : this.web_url));
         sb.append(',');
         if (sb.charAt((sb.length() - 1)) == ',') {
             sb.setCharAt((sb.length() - 1), ']');
