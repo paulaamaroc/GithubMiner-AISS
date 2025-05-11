@@ -57,6 +57,7 @@ public class CommentTransformed {
         this.updated_at = updated_at;
     }
 
+    public CommentTransformed() {}
     public CommentTransformed( Comment rawComment ) {
         this.id = rawComment.getId().toString();
         this.body = rawComment.getBody();
